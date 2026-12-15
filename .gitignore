@@ -1,0 +1,7 @@
+makefun-keypair.json
+.env.makefun
+.env
+*.keypair.json
+credentials
+transcripts.tar.gz
+__pycache__/
