@@ -1,8 +1,12 @@
 """Deny Everything entry program.
 
-Reads the picture shipped in this repository and writes it to
-/output/entry.png, creating the output folder when needed.
-No network access is used.
+Reads the editorial-cartoon picture shipped in this repository
+(smug golden retriever in the middle of an exploded teal sofa)
+and writes it to /output/entry.png, creating the output folder
+when needed. No network access is used.
+
+Run with --check to validate the shipped picture against the
+1024x1024 / 1 MiB gate without writing any output.
 """
 
 import io
@@ -60,8 +64,36 @@ def source_path() -> str:
     return os.path.join(repo_dir, SOURCE_NAME)
 
 
-def main() -> int:
+def check_source(source: str) -> tuple[bool, str]:
+    """Validate the shipped picture against the size gate.
+
+    Returns (ok, message). ok is True only when the file exists,
+    is a JPEG of exactly 1024x1024, and is at most 1 MiB.
+    """
+    if not os.path.isfile(source):
+        return False, f"source image not found: {source}"
+    with open(source, "rb") as handle:
+        data = handle.read()
+    dimensions = jpeg_dimensions(data)
+    if dimensions is None:
+        return False, "source image is not a readable JPEG"
+    if dimensions != REQUIRED_SIZE:
+        return False, f"source image is {dimensions[0]}x{dimensions[1]}, need 1024x1024"
+    if len(data) > MAX_BYTES:
+        return False, f"source image is {len(data)} bytes, over the 1 MiB gate"
+    return True, f"entry.jpg ok: 1024x1024 JPEG, {len(data)} bytes (<= 1 MiB)"
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
     source = source_path()
+    if args == ["--check"]:
+        ok, message = check_source(source)
+        print(message if ok else f"error: {message}", file=sys.stdout if ok else sys.stderr)
+        return 0 if ok else 1
+    if args:
+        print(f"error: unknown argument(s): {' '.join(args)}", file=sys.stderr)
+        return 2
     if not os.path.isfile(source):
         print(f"error: source image not found: {source}", file=sys.stderr)
         return 1

@@ -1,8 +1,10 @@
 # Deny Everything
 
-A golden retriever sits upright and calm on a neat sofa, right beside
-a cushion that has clearly just exploded. White fluff everywhere, one
-clump stuck on its muzzle, eyes glancing sideways: nothing happened.
+A bold editorial cartoon: a smug golden retriever sits dead center
+inside a teal sofa that has clearly just exploded around it. Torn
+cushions, white fluff piled at its paws and stuck on its head, half-
+lidded sideways glance, ink outlines and flat colour, no text:
+nothing happened, and it was certainly not the dog.
 
 Entry for the make.fun bounty
 [Deny Everything](https://make.fun/bounty/u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f).
@@ -20,7 +22,8 @@ Entry for the make.fun bounty
 ## How to run
 
 ```sh
-python3 main.py
+python3 main.py           # write /output/entry.png
+python3 main.py --check   # validate entry.jpg only, write nothing
 ```
 
 The program reads `entry.jpg` from this repository, checks that it is
